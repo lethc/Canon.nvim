@@ -1,0 +1,1 @@
+require("canon-desktop").colorscheme()
