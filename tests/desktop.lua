@@ -32,6 +32,7 @@ for _, name in ipairs({
 	assert(hl("Normal").bg == hex(color.base00 or color.bg))
 	local light = name == "canonl" or name == "canon-onelight"
 	assert(vim.o.background == (light and "light" or "dark"))
+	assert(hl("CursorLine").bg ~= hl("Normal").bg and hl("CursorLineSign").bg == hl("CursorLine").bg)
 	local bar = dofile(root .. "/lua/lualine/themes/" .. name .. ".lua")
 	for _, mode in ipairs({ "normal", "insert", "visual", "command", "replace", "terminal", "inactive" }) do
 		for _, section in ipairs({ "a", "b", "c" }) do
