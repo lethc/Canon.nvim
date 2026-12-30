@@ -1,12 +1,43 @@
 # Canon.nvim
 
-Canon keeps the seven existing colorscheme names (`canon`, `canonl`, `canonr`,
-`canon-onedark`, `canon-onelight`, `canon-github`, `canon-dark_horizon`) and adds
-`canon-desktop`. Existing palette files, including the customized OneDark palette,
-remain available. Rendering, options and plugin highlights now share one engine;
-small profile overlays preserve the historical differences.
+A collection of eight Neovim themes that share one engine: five dark, two light, and `canon-desktop`, which takes its colors from the desktop and follows them while Neovim is open.
 
-## Shared desktop palette
+![A Rust file next to a Python file with canon-desktop](assets/canon-desktop.png)
+
+| Completion | Live grep |
+|---|---|
+| ![The completion menu over a Lua file](assets/completion.png) | ![Telescope live grep with its preview](assets/search.png) |
+
+## Themes
+
+| `canon` | `canonr` |
+|---|---|
+| ![canon, gray and muted blue](assets/canon.png) | ![canonr, red and violet on black](assets/canonr.png) |
+| **`canon-onedark`** | **`canon-dark_horizon`** |
+| ![canon-onedark, pink and blue on dark violet](assets/canon-onedark.png) | ![canon-dark_horizon, turquoise and pink on black](assets/canon-dark_horizon.png) |
+| **`canon-github`** | **`canonl`** |
+| ![canon-github, on the dark gray of GitHub](assets/canon-github.png) | ![canonl, light gray](assets/canonl.png) |
+| **`canon-onelight`** | |
+| ![canon-onelight, almost white](assets/canon-onelight.png) | |
+
+The screenshots use [my Neovim configuration](https://github.com/lethc/nvim-dotfiles).
+
+## Installation
+
+It needs a terminal with true color. With [lazy.nvim](https://github.com/folke/lazy.nvim):
+
+```lua
+{
+    "lethc/Canon.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+        vim.cmd.colorscheme("canon-onedark")
+    end,
+}
+```
+
+## Following the desktop: `canon-desktop`
 
 ```lua
 require("canon-desktop").setup({
@@ -26,12 +57,11 @@ copy of the highlight engine.
 
 An open editor follows changes within one second, including atomic file
 replacement and light/dark transitions. Invalid or missing updates retain the
-last valid palette. On first use without desktop state, the existing customized
-OneDark palette is the fallback. No application config is rewritten on a theme
+last valid palette. Without desktop state it uses the `canon-onedark` palette. No application config is rewritten on a theme
 change.
 
 Selecting another colorscheme pauses desktop synchronization. `:CanonDesktop`
-or the configured `<leader>th` returns to the desktop theme. `:CanonDesktopReload`
+returns to the desktop theme. `:CanonDesktopReload`
 reloads it only when already selected. The timer closes when Neovim exits.
 
 For lualine, use a function so updates never depend on a cached palette:
@@ -45,10 +75,10 @@ theme = function()
 end
 ```
 
-## Legacy options and extra variants
+## Options and extra variants
 
-Existing `vim.g.canon_*`, `vim.g.canon_onedark_*` and the other per-theme globals
-remain supported. Options are resolved each time the colorscheme is applied.
+Each theme reads its own globals: `vim.g.canon_*`, `vim.g.canon_onedark_*` and so
+on. Options are resolved each time the colorscheme is applied.
 `0` still means false. The supported style categories are comments, keywords,
 booleans, functions and variables, with italic/bold flags for each.
 
@@ -63,8 +93,8 @@ vim.g.canon_onedark_variant = "my_variant"
 vim.cmd.colorscheme("canon-onedark")
 ```
 
-Unknown legacy variants report a specific error. New desktop presets should use
-the shared registry instead of editing a legacy color file.
+Unknown variants report a specific error. New desktop presets should use
+the shared registry instead of editing a color file.
 
 ## Tests
 
@@ -75,3 +105,7 @@ CANON_ROOT="$PWD" nvim --headless -u NONE -i NONE -l tests/desktop.lua
 ```
 
 The test uses temporary desktop state and covers legacy variants, live synchronization, invalid-state recovery and the minimal statusline palette.
+
+## Credits
+
+Canon started from [mellow.nvim](https://github.com/mellow-theme/mellow.nvim). The palettes of `canon-onelight`, `canon-github` and `canon-dark_horizon`, and the original one of `canon-onedark`, come from [base46](https://github.com/NvChad/base46), by NvChad.
