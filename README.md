@@ -20,6 +20,8 @@ A collection of eight Neovim themes that share one engine: five dark, two light,
 | **`canon-onelight`** | |
 | ![canon-onelight, almost white](assets/canon-onelight.png) | |
 
+With lualine and its `auto` theme, the status line uses the background of the editor in all of them.
+
 The screenshots use [my Neovim configuration](https://github.com/lethc/nvim-dotfiles).
 
 ## Installation
