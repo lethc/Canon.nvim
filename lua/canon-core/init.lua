@@ -3,6 +3,17 @@ local config = require("canon-core.config")
 local highlights = require("canon-core.highlights")
 local legacy_options = {}
 
+-- Light or dark, from the brightness of the palette's own background.
+local function mode(palette)
+    local color = palette.base00 or palette.bg
+    local red, green, blue = color:match("^#(%x%x)(%x%x)(%x%x)$")
+    if not red then
+        return "dark"
+    end
+    local brightness = 0.299 * tonumber(red, 16) + 0.587 * tonumber(green, 16) + 0.114 * tonumber(blue, 16)
+    return brightness > 127 and "light" or "dark"
+end
+
 function M.render(name, palette, options, profile)
     vim.cmd("highlight clear")
     if vim.fn.exists("syntax_on") == 1 then
@@ -32,6 +43,9 @@ function M.legacy(name)
             if type(palette) ~= "table" then
                 error(("Canon: unknown variant %q for %s"):format(tostring(opts.variant), name))
             end
+            -- Changing 'background' reloads the active colorscheme, so forget it first.
+            vim.g.colors_name = nil
+            vim.o.background = mode(palette)
             M.render(name, palette, opts, name)
         end,
     }

@@ -30,6 +30,8 @@ for _, name in ipairs({
 	assert(vim.g.colors_name == name)
 	local color = require(name .. ".colors").dark
 	assert(hl("Normal").bg == hex(color.base00 or color.bg))
+	local light = name == "canonl" or name == "canon-onelight"
+	assert(vim.o.background == (light and "light" or "dark"))
 end
 
 vim.g.canon_onedark_transparent = 1
