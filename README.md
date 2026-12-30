@@ -109,3 +109,7 @@ The test uses temporary desktop state and covers legacy variants, live synchroni
 ## Credits
 
 Canon started from [mellow.nvim](https://github.com/mellow-theme/mellow.nvim). The palettes of `canon-onelight`, `canon-github` and `canon-dark_horizon`, and the original one of `canon-onedark`, come from [base46](https://github.com/NvChad/base46), by NvChad.
+
+## License
+
+[MIT](LICENSE). The file keeps the notices of the projects above.
